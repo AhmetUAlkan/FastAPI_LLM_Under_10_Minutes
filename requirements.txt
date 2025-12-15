@@ -1,3 +1,5 @@
 openai
 uvicorn
 fastapi
+streamlit
+requests

@@ -1,103 +1,68 @@
-# FastAPI + OpenAI Example 🚀
+# 🤖 Colleague Agent (AI-Powered Dev Team)
 
-This repository contains a simple FastAPI application that connects to OpenAI’s API.  
-It exposes a single endpoint (`/ask`) where you can send a prompt and get back an AI-generated response.  
+A Multi-Agent System where AI agents (Developer, Architect, Product Owner) act as your virtual colleagues to analyze, explain, and review GitHub repositories.
 
-This project is built for demonstration purposes (YouTube video) and can be used as a starting point for your own AI-powered apps.  
+Built with **FastAPI** (Backend) and **Streamlit** (Frontend).
+
+---
+
+## 🚀 Developed with AI
+This project was developed using **Gemini 3.0 Pro** and **Roo Code**, showcasing the power of LLM-assisted software development.
 
 ---
 
 ## 📦 Features
-- FastAPI backend with a single `/ask` POST endpoint
-- Integration with OpenAI’s API
-- Easy-to-understand code structure
-- Demonstrates best practices for API key management with environment variables
 
----
+*   **Multi-Agent Architecture:**
+    *   **Manager Agent:** The orchestrator that understands your intent and delegates tasks.
+    *   **Developer Agent:** Analyzes code, finds bugs, and explains implementation details.
+    *   **Architect Agent:** Reviews project structure and design patterns.
+    *   **Product Owner Agent:** Explains business value and requirements from code.
+*   **GitHub Integration:** Connect to any public GitHub repository to analyze its code.
+*   **Real-Time Transparency:** Watch the agents "think" and call tools in real-time via the UI.
+*   **Tool Use (Function Calling):** Agents use real tools to browse files and read code.
 
-## ⚙️ Installation & Setup
+## 🛠️ Installation & Setup
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/your-username/fastapi-openai-example.git
-cd fastapi-openai-example
-````
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/colleague-agent.git
+    cd colleague-agent
+    ```
 
-### 2. Create a virtual environment (optional but recommended)
+2.  **Install dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-```bash
-python -m venv venv
-source venv/bin/activate   # On macOS/Linux
-venv\Scripts\activate      # On Windows
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Set your OpenAI API key
-
-You **must** set your OpenAI API key as an environment variable before running the app:
-
-**Linux / macOS**
-
-```bash
-export OPENAI_API_KEY="your_api_key_here"
-```
-
-**Windows (PowerShell)**
-
-```bash
-setx OPENAI_API_KEY "your_api_key_here"
-```
-
----
+3.  **Set Environment Variables:**
+    ```bash
+    export OPENAI_API_KEY="your-openai-key"
+    export GITHUB_TOKEN="your-github-token" # Recommended for higher rate limits
+    ```
 
 ## ▶️ Running the App
 
-Start the FastAPI server with:
+You can run both the Backend and Frontend with a single command:
 
 ```bash
-uvicorn main:app --reload
+make run
 ```
 
-Now open your browser at:
-👉 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+*   **Frontend (UI):** [http://localhost:8501](http://localhost:8501)
+*   **Backend (API):** [http://localhost:8000/docs](http://localhost:8000/docs)
 
-You can test the `/ask` endpoint directly from the interactive Swagger UI.
+## 💡 How to Use
 
----
-
-## 📬 Example Request
-
-**POST** `http://127.0.0.1:8000/ask`
-
-**Body:**
-
-```json
-{
-  "prompt": "Write me a fun fact about space."
-}
-```
-
-**Response:**
-
-```json
-{
-  "answer": "Did you know that Venus rotates backwards compared to most planets?"
-}
-```
-
----
-
-## 📺 YouTube
-
-This project is explained in detail in my YouTube video. (https://youtu.be/dUCHfeUBC7A)
+1.  Open the Streamlit UI.
+2.  Enter a GitHub Repository URL (e.g., `https://github.com/psf/requests`) in the sidebar.
+3.  Click **"Set Repository"**.
+4.  Chat with your new colleagues!
+    *   *Try asking:* "How does the session management work?"
+    *   *Try asking:* "Is the project structure scalable?"
+    *   *Try asking:* "What are the main features of this library?"
 
 ---
 
 ## 📄 License
-
-This project is licensed under the MIT License.
+MIT License
